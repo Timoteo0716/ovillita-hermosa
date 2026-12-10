@@ -1,1 +1,209 @@
-hola ovillita
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f28a35">
+<title>Para mi ovillita ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#f28a35;--deep:#a94f28;--ink:#513728;--muted:#8d7160;--paper:#fffdf9;--line:#f4d9c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 10% 5%,#ffe5ce,transparent 28rem),linear-gradient(145deg,#fff8ef,#fff0e2);color:var(--ink);font-family:"DM Sans",sans-serif}
+.wrap{width:min(100% - 32px,960px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:17px 0}.brand{font-weight:700;color:var(--deep)}
+button{font:inherit;cursor:pointer}.music{border:1px solid #f0c6a5;background:#fffaf4;color:var(--deep);border-radius:99px;padding:10px 14px}
+.hero{text-align:center;padding:62px 20px;margin:18px auto 28px;max-width:830px;background:#fffdf9e8;border:2px solid white;border-radius:32px;box-shadow:0 18px 55px #a65c2820}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:.72rem;font-weight:700;color:#c77743}
+.hero h1,.heading,.letter h2{font-family:"Playfair Display",serif}.hero h1{font-size:clamp(2.8rem,8vw,5rem);line-height:1.04;color:var(--deep);margin:15px 0}
+.hero p{max-width:510px;margin:15px auto 24px;line-height:1.8;color:var(--muted)}
+.primary{border:0;background:var(--orange);color:white;border-radius:99px;padding:13px 22px;font-weight:700;box-shadow:0 8px 20px #df7b3038}
+.section{padding:30px 0}.center{text-align:center;margin-bottom:22px}.heading{font-size:clamp(2rem,5vw,3rem);color:var(--deep);margin:8px 0}.tiny{font-size:.83rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),250px));justify-content:center;gap:18px}
+.flip-card{height:320px;aspect-ratio:3/4;perspective:1000px;cursor:pointer;outline:none;min-width:0;width:100%}
+.flip-inner{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid white;border-radius:20px;box-shadow:0 9px 28px #a65c2810;display:flex;flex-direction:column;justify-content:center;padding:22px 19px;overflow-y:auto;overflow-wrap:anywhere}
+.flip-front{background:linear-gradient(145deg,#fffdf9,#fff0e2);text-align:center;align-items:center}
+.flip-front:before{content:"♡";font-family:serif;font-size:50px;color:#e8a06d;line-height:1.1}
+.flip-front .num{font-size:.75rem;color:#c77743;font-weight:700;letter-spacing:.12em;margin-top:10px}
+.flip-front h3{font:600 1.35rem "Playfair Display",serif;color:var(--deep);margin:8px 0}
+.flip-front .tap{font-size:.78rem;color:#a98772;margin-top:6px}
+.flip-back{transform:rotateY(180deg);background:var(--paper);border-color:#f5d8c0}
+.flip-back .num{color:#d98b57;font-size:.76rem;font-weight:700}
+.flip-back h3{font:600 1.25rem "Playfair Display",serif;color:var(--deep);margin:8px 0}
+.flip-back p{font-size:.91rem;line-height:1.55;color:var(--muted);margin:0;max-height:100%;overflow-y:auto}
+.letter,.sign{background:var(--paper);border:2px solid white;border-radius:26px;padding:clamp(22px,5vw,48px);box-shadow:0 15px 40px #a65c2815}
+.letter h2{text-align:center;color:var(--deep);font-size:2.1rem}.letter p{white-space:pre-line;line-height:1.9;color:#715544}
+.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:.9rem;font-weight:700;color:#805b46}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffaf5;padding:12px;color:var(--ink);font:inherit}
+.field textarea{min-height:85px}.pad{border:1px dashed #dba47f;background:#fffaf5;border-radius:14px;padding:7px;touch-action:none}
+canvas{display:block;width:100%;height:170px;touch-action:none}.clear{border:0;background:none;color:#b85d2c;text-decoration:underline}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;line-height:1.5;color:var(--muted);margin:15px 0}
+.status{margin-top:12px;color:#8a5637;min-height:22px;font-size:.9rem}.admin{text-align:center;margin:30px 0}
+.admin summary{display:inline-block;color:#b98565;font-size:.8rem;cursor:pointer}.adminbox{max-width:550px;margin:14px auto;text-align:left;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.hidden{display:none!important}.item{padding:13px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.item img{display:block;max-width:260px;max-height:100px;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+.footer{text-align:center;padding:35px 0;color:#a98772;font-size:.82rem}
+@media(max-width:560px){.hero{padding:50px 17px}.cards{grid-template-columns:minmax(0,250px)}.flip-card{height:320px;width:100%}.flip-face{padding:20px 18px}.flip-back p{font-size:.9rem;line-height:1.55}}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">ovillito ♡ ovillita</div>
+  <button class="music" id="musicBtn" type="button">♫ Reproducir 305</button>
+  <audio id="loveMusic" src="./305.mp3" loop preload="none"></audio>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">un detallito hecho con cariño</div>
+  <h1>Para mi<br>ovillita ♡</h1>
+  <p>De tu ovillito. Preparé este rinconcito para recordarte lo especial que eres para mí. Léelo con calma; cada parte está hecha para ti.</p>
+  <button class="primary" onclick="document.querySelector('#cartitas').scrollIntoView({behavior:'smooth'})">Abrir mi regalito ↓</button>
+  <p class="tiny">Hecho especialmente para ti, Ale.</p>
+</section>
+
+<section class="section" id="cartitas">
+  <div class="center"><div class="eyebrow">pequeñas cosas que quería decirte</div><h2 class="heading">Unas cartitas para ti</h2><p class="tiny">Toca cada cartita para voltearla y descubrir lo que guarda. ♡</p></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="section">
+<article class="letter">
+  <div class="eyebrow" style="text-align:center">y ahora, algo más largo</div>
+  <h2>Mi ovillita hermosa</h2>
+  <p>Quería hacerte algo que pudieras guardar y volver a visitar cuando quisieras. A veces siento que las palabras se me quedan cortas para explicarte lo importante que eres para mí.
+
+Eres de las cosas más bonitas que me han pasado. Me gusta compartir mis días contigo, conversar, reírnos por cualquier cosita y hasta esos momentos sencillos que quizá parecen pequeños, pero que para mí significan muchísimo.
+
+Verte sonreír me alegra el corazón. Me encanta cuando estás feliz, cuando me cuentas tus cosas y cuando simplemente puedo estar a tu lado. No necesito que cada día sea perfecto; me basta con que sigamos construyendo momentos sinceros, cuidándonos y aprendiendo a querernos cada vez mejor.
+
+También quiero que sepas que admiro muchas cosas de ti. No eres importante para mí solamente por lo que haces, sino por la persona que eres. Quiero seguir conociéndote, escuchándote y acompañándote, respetando tus tiempos y cuidando lo que estamos construyendo.
+
+Gracias por dejarme formar parte de tu vida, por tus detalles, tu paciencia y por cada sonrisa que me regalas. Si pudiera elegir un lugar favorito, muchas veces sería simplemente donde estés tú.
+
+Te quiero muchísimo, mi ovillita. Que nunca te falte recordar lo valiosa y querida que eres.
+
+Con cariño,
+tu ovillito. ♡</p>
+</article>
+</section>
+
+<section class="section" id="acta">
+  <div class="center"><div class="eyebrow">un último recuerdito</div><h2 class="heading">Nuestra pequeña acta de amor</h2><p class="tiny">Si te nace, deja aquí tu nombre, unas palabras y tu firmita. ♡</p></div>
+  <div class="sign">
+    <div class="field"><label for="signer">Nombre de mi ovillita</label><input id="signer" maxlength="80" placeholder="Escribe tu nombre..."></div>
+    <div class="field"><label for="note">Un mensajito para tu ovillito (opcional)</label><textarea id="note" maxlength="1000" placeholder="Lo que quieras dejar guardado..."></textarea></div>
+    <div class="field"><label>Tu firma con el dedo o el mouse</label><div class="pad"><canvas id="signature"></canvas></div><div style="text-align:right"><button class="clear" id="clearSign" type="button">Borrar firma</button></div></div>
+    <label class="check"><input type="checkbox" id="accept"><span>Dejo esta firmita como recuerdo de este momento bonito que compartimos. ♡</span></label>
+    <button class="primary" id="sendAct" type="button">Guardar mi firmita ♡</button><div class="status" id="signStatus" role="status"></div>
+  </div>
+</section>
+
+<details class="admin"><summary>Un rinconcito privado · ovillito</summary><div class="adminbox">
+  <p class="tiny">Acceso privado del dueño del regalito.</p>
+  <div id="loginBox"><div class="field"><label for="adminEmail">Tu correo</label><input id="adminEmail" type="email" value="timoteojaviersolis8@gmail.com"></div><button class="primary" id="loginBtn" type="button">Enviarme enlace de acceso</button><div class="status" id="loginStatus"></div></div>
+  <div id="dashboard" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center"><b>Firmas recibidas</b><button class="clear" id="logoutBtn" type="button">Cerrar sesión</button></div><div id="submissions" class="tiny">Cargando...</div></div>
+</div></details>
+</main>
+<footer class="footer">Hecho con cariño por tu ovillito ♡</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://bbdkyzyteltksuaegsbe.supabase.co";
+const SUPABASE_KEY="sb_publishable_DbB6pUcwI5Bwp2aeXDBleg_icJ_jtQE";
+const OWNER="timoteojaviersolis8@gmail.com";
+const REDIRECT="https://timoteo0716.github.io/ovillita-hermosa/";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const fallback=[
+["Lo mejor que me ha pasado","Desde que llegaste a mi vida, muchas cosas sencillas tienen un brillo distinto."],
+["Tu sonrisa","Verte sonreír es de esas cosas pequeñas que pueden mejorarme todo el día."],
+["Los momentos contigo","No tienen que ser grandes planes: compartir tiempo contigo ya los hace especiales."],
+["Lo que admiro de ti","Me gusta seguir descubriendo tu forma de ser y todas esas cosas que te hacen única."],
+["Mi lugar favorito","Muchas veces mi lugar favorito no es un sitio, sino estar a tu lado."],
+["Gracias, ovillita","Gracias por tu cariño, tus detalles y por dejarme compartir parte de tu mundo."],
+["Lo que quiero cuidar","Quiero cuidar lo nuestro con respeto, sinceridad, paciencia y mucho cariño."],
+["Una última cosita","Si hoy no te lo dije, te lo recuerdo: eres muy importante para mí. ♡"]
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderCards(cards){
+ document.getElementById("cards").innerHTML=cards.map(c=>`
+ <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Voltear cartita: ${esc(c.title)}">
+  <div class="flip-inner">
+   <div class="flip-face flip-front"><div class="num">CARTITA ${String(c.position).padStart(2,"0")}</div><h3>Una cosita para ti</h3><div class="tap">Toca para descubrir ♡</div></div>
+   <div class="flip-face flip-back"><div class="num">${String(c.position).padStart(2,"0")} · PARA MI OVILLITA</div><h3>${esc(c.title)}</h3><p>${esc(c.message)}</p></div>
+  </div>
+ </article>`).join("");
+ document.querySelectorAll(".flip-card").forEach(card=>{
+  const flip=()=>{const active=card.classList.toggle("flipped");card.setAttribute("aria-pressed",String(active))};
+  card.addEventListener("click",flip);
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+ });
+}
+async function loadCards(){
+ let cards=fallback.map((c,i)=>({position:i+1,title:c[0],message:c[1]}));
+ try{const {data,error}=await db.from("love_cards").select("position,title,message").eq("is_published",true).order("position");if(!error&&data?.length)cards=data}catch(e){console.warn("Usando cartitas locales:",e.message)}
+ renderCards(cards);
+}
+loadCards();
+
+// Música: el archivo 305.mp3 debe estar en la misma carpeta que index.html.
+const audio=document.getElementById("loveMusic"),musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+ try{
+  if(audio.paused){await audio.play();musicBtn.textContent="Ⅱ Pausar música"}
+  else{audio.pause();musicBtn.textContent="♫ Reproducir 305"}
+ }catch(e){musicBtn.textContent="No se encontró 305.mp3";console.error(e)}
+});
+audio.addEventListener("ended",()=>musicBtn.textContent="♫ Reproducir 305");
+
+// Firma manuscrita
+const canvas=document.getElementById("signature"),ctx=canvas.getContext("2d");let ink=false,draw=false;
+function resize(){const old=ink?canvas.toDataURL():null,r=canvas.getBoundingClientRect(),d=Math.max(devicePixelRatio||1,1);canvas.width=r.width*d;canvas.height=170*d;ctx.setTransform(d,0,0,d,0,0);ctx.strokeStyle="#70452f";ctx.lineWidth=2.4;ctx.lineCap="round";ctx.lineJoin="round";if(old){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,170);im.src=old}}
+function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener("pointerdown",e=>{draw=true;ink=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+["pointerup","pointercancel","pointerleave"].forEach(n=>canvas.addEventListener(n,()=>draw=false));
+resize();window.addEventListener("resize",resize);
+document.getElementById("clearSign").onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ink=false};
+document.getElementById("sendAct").onclick=async()=>{
+ const status=document.getElementById("signStatus"),name=document.getElementById("signer").value.trim(),message=document.getElementById("note").value.trim(),btn=document.getElementById("sendAct");
+ if(!name){status.textContent="Escribe tu nombre primero. ♡";return}
+ if(!ink){status.textContent="Falta tu firmita. Dibuja con el dedo o el mouse.";return}
+ if(!document.getElementById("accept").checked){status.textContent="Marca la casillita para guardar este recuerdo.";return}
+ btn.disabled=true;
+ try{const {error}=await db.from("love_act_submissions").insert({signer_name:name,signature_data:canvas.toDataURL("image/png"),message,accepted:true});if(error)throw error;
+  status.textContent="¡Tu firmita quedó guardada! Gracias por este recuerdito. ♡";document.getElementById("signer").value="";document.getElementById("note").value="";document.getElementById("accept").checked=false;ctx.clearRect(0,0,canvas.width,canvas.height);ink=false;
+ }catch(e){status.textContent="No se pudo guardar. Inténtalo otra vez en un momento.";console.error(e)}
+ finally{btn.disabled=false}
+};
+
+// Panel privado por enlace mágico de Supabase Auth
+document.getElementById("loginBtn").onclick=async()=>{
+ const email=document.getElementById("adminEmail").value.trim().toLowerCase(),s=document.getElementById("loginStatus");
+ if(email!==OWNER){s.textContent="Este panel es solo para el correo del dueño.";return}
+ s.textContent="Enviando enlace...";
+ const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:REDIRECT,shouldCreateUser:true}});
+ s.textContent=error?"No se pudo enviar: "+error.message:"Enlace enviado. Revisa tu correo y ábrelo desde este navegador.";
+};
+async function dashboard(session){
+ const ok=session?.user?.email?.toLowerCase()===OWNER;
+ document.getElementById("loginBox").classList.toggle("hidden",ok);
+ document.getElementById("dashboard").classList.toggle("hidden",!ok);
+ if(!ok)return;
+ const el=document.getElementById("submissions");el.textContent="Cargando firmas...";
+ const {data,error}=await db.from("love_act_submissions").select("id,signer_name,message,signature_data,signed_at").order("signed_at",{ascending:false});
+ if(error){el.textContent="No se pudieron consultar: "+error.message;return}
+ if(!data?.length){el.textContent="Todavía no hay firmita guardada. ♡";return}
+ el.innerHTML=data.map(x=>`<div class="item"><b>${esc(x.signer_name)}</b><div>${esc(x.message||"Sin mensaje")}</div><div class="tiny">${new Date(x.signed_at).toLocaleString("es-PE")}</div><img alt="Firma de ${esc(x.signer_name)}" src="${x.signature_data}"></div>`).join("");
+}
+db.auth.onAuthStateChange((_,session)=>setTimeout(()=>dashboard(session),0));
+db.auth.getSession().then(({data})=>dashboard(data.session));
+document.getElementById("logoutBtn").onclick=()=>db.auth.signOut();
+</script>
+</body>
+</html>
